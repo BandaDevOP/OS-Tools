@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comprendre - Vouloir - avoir la Capacité - La Poste Sénegal</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        font-weight: 300;
+      }
+
+      .header .subtitle {
+        font-size: 1.1em;
+        opacity: 0.9;
+      }
+
+      .info-section {
+        background: #f8f9fa;
+        padding: 20px 30px;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+      }
+
+      .info-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .info-item label {
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #2c3e50;
+      }
+
+      .info-item input {
+        padding: 10px;
+        border: 2px solid #e9ecef;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: border-color 0.3s ease;
+      }
+
+      .info-item input:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .main-content {
+        padding: 30px;
+      }
+
+      .gwc-intro {
+        background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+        color: white;
+        padding: 25px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+      }
+
+      .gwc-intro h3 {
+        font-size: 1.4em;
+        margin-bottom: 15px;
+      }
+
+      .gwc-definitions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .gwc-def {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 15px;
+        border-radius: 8px;
+        backdrop-filter: blur(10px);
+      }
+
+      .gwc-def h4 {
+        font-size: 1.1em;
+        margin-bottom: 8px;
+        color: #fff;
+      }
+
+      .gwc-def p {
+        font-size: 0.9em;
+        opacity: 0.9;
+      }
+
+      .assessment-section {
+        margin-top: 30px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e9ecef;
+      }
+
+      .section-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2em;
+        font-weight: bold;
+      }
+
+      .gets-it {
+        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      }
+      .wants-it {
+        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+      }
+      .capacity {
+        background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+      }
+
+      .section-title {
+        flex: 1;
+      }
+
+      .section-title h3 {
+        font-size: 1.5em;
+        color: #2c3e50;
+        margin-bottom: 5px;
+      }
+
+      .section-title p {
+        color: #7f8c8d;
+        font-size: 0.9em;
+      }
+
+      .question-group {
+        margin-bottom: 25px;
+      }
+
+      .question {
+        background: white;
+        border: 2px solid #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .question:hover {
+        border-color: #667eea;
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+      }
+
+      .question-text {
+        font-weight: 500;
+        margin-bottom: 15px;
+        color: #2c3e50;
+        font-size: 1.05em;
+      }
+
+      .rating-container {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .rating-scale {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .rating-btn {
+        width: 40px;
+        height: 40px;
+        border: 2px solid #e9ecef;
+        border-radius: 50%;
+        background: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 0.9em;
+      }
+
+      .rating-btn:hover {
+        transform: scale(1.1);
+        border-color: #667eea;
+      }
+
+      .rating-btn.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-color: #667eea;
+      }
+
+      .rating-labels {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 0.85em;
+        color: #7f8c8d;
+      }
+
+      .notes-area {
+        margin-top: 15px;
+      }
+
+      .notes-area textarea {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid #e9ecef;
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: 0.9em;
+        resize: vertical;
+        min-height: 60px;
+        transition: border-color 0.3s ease;
+      }
+
+      .notes-area textarea:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .summary-section {
+        margin-top: 40px;
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 10px;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 25px;
+      }
+
+      .summary-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .summary-score {
+        font-size: 2.5em;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .summary-label {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 5px;
+      }
+
+      .summary-status {
+        font-size: 0.9em;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-weight: 500;
+      }
+
+      .status-excellent {
+        background: #d4edda;
+        color: #155724;
+      }
+      .status-good {
+        background: #d1ecf1;
+        color: #0c5460;
+      }
+      .status-needs-work {
+        background: #fff3cd;
+        color: #856404;
+      }
+      .status-poor {
+        background: #f8d7da;
+        color: #721c24;
+      }
+
+      .overall-assessment {
+        text-align: center;
+        margin-top: 25px;
+        padding: 20px;
+        border-radius: 10px;
+        font-size: 1.1em;
+        font-weight: 500;
+      }
+
+      .right-seat {
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        color: #155724;
+      }
+
+      .wrong-seat {
+        background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+        color: #721c24;
+      }
+
+      .development-needed {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        color: #856404;
+      }
+
+      .action-items {
+        margin-top: 30px;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        border-left: 5px solid #667eea;
+      }
+
+      .action-items h4 {
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-size: 1.2em;
+      }
+
+      .action-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #f8f9fa;
+      }
+
+      .action-item:last-child {
+        border-bottom: none;
+      }
+
+      .action-checkbox {
+        margin-top: 2px;
+        transform: scale(1.2);
+      }
+
+      .action-text {
+        flex: 1;
+        font-size: 0.95em;
+        color: #2c3e50;
+      }
+
+      .print-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1.1em;
+        font-weight: 600;
+        margin: 30px auto;
+        display: block;
+        transition: all 0.3s ease;
+      }
+
+      .print-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+        .container {
+          box-shadow: none;
+        }
+        .print-btn {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .rating-container {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .rating-labels {
+          flex-direction: column;
+          gap: 5px;
+        }
+      }<div class="info-section">
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Nom de l'Employé :</label>
+                    <input type="text" placeholder="Entrez le nom de l'employé">
+                </div>
+                <div class="info-item">
+                    <label>Poste / Rôle :</label>
+                    <input type="text" placeholder="Titre du poste">
+                </div>
+                <div class="info-item">
+                    <label>Évaluateur :</label>
+                    <input type="text" placeholder="Votre nom">
+                </div>
+                <div class="info-item">
+                    <label>Date :</label>
+                    <input type="date">
+                </div>
+            </div>
+    </style>
+  </head>
+  <body>
+  <nav style='background-color: #333; padding: 10px 0; border-radius: 5px; margin-bottom: 20px;'>
+        <ul style='list-style-type: none; text-align: center;'>
+            <li style='display: inline; margin: 0 15px;'><a href='index.html' style='color: white; text-decoration: none; font-weight: bold;'>Accueil</a></li>
+        </ul>
+  </nav>
+    <div class="container">
+      <div class="header">
+        <h1>Comprendre - Vouloir - avoir la Capacité :la Poste Sénégal</h1>
+        <div class="subtitle">Comprendre • Le Vouloir • Avoir le Capacité</div>
+      </div>
+
+      <div class="info-section">
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Nom de l'Employé :</label>
+            <input type="text" placeholder="Entrez le nom de l'employé" />
+          </div>
+          <div class="info-item">
+            <label>Poste / Rôle :</label>
+            <input type="text" placeholder="Titre du poste" />
+          </div>
+          <div class="info-item">
+            <label>Évaluateur :</label>
+            <input type="text" placeholder="Votre nom" />
+          </div>
+          <div class="info-item">
+            <label>Date :</label>
+            <input type="date" />
+          </div>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="gwc-intro">
+          <h3>Comprendre le GWC</h3>
+          <p>
+            L'outil GWC aide à déterminer si vous avez la bonne personne au bon
+            poste. Pour qu'une personne réussisse dans son rôle, elle doit
+            obtenir un score positif sur les trois dimensions :
+          </p>
+
+          <div class="gwc-definitions">
+            <div class="gwc-def">
+              <h4>GET IT (Comprend)</h4>
+              <p>
+                Comprend vraiment le rôle, la culture d'entreprise, les systèmes
+                et comment son travail s'inscrit dans la vision globale.
+              </p>
+            </div>
+            <div class="gwc-def">
+              <h4>WANT IT (Veut)</h4>
+              <p>
+                A un désir et une passion authentiques pour le rôle. Aime le
+                travail et est motivé à exceller dans ce poste.
+              </p>
+            </div>
+            <div class="gwc-def">
+              <h4>CAPACITY (Capacité)</h4>
+              <p>
+                Possède la capacité intellectuelle, physique et émotionnelle
+                pour faire le travail au niveau requis.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GET IT Section -->
+        <div class="assessment-section">
+          <div class="section-header">
+            <div class="section-icon gets-it">G</div>
+            <div class="section-title">
+              <h3>GET IT (COMPREND)</h3>
+              <p>Compréhension & Saisie du Rôle</p>
+            </div>
+          </div>
+
+          <div class="question-group">
+            <div class="question">
+              <div class="question-text">
+                Cette personne comprend-elle les valeurs fondamentales de
+                l'entreprise et les vit-elle de manière cohérente?
+              </div>
+              <div class="rating-container">
+                <div class="rating-scale">
+                  <div
+                    class="rating-btn"
+                    data-value="1"
+                    onclick="setRating(this)"
+                  >
+                    1
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="2"
+                    onclick="setRating(this)"
+                  >
+                    2
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="3"
+                    onclick="setRating(this)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="4"
+                    onclick="setRating(this)"
+                  >
+                    4
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="5"
+                    onclick="setRating(this)"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="rating-labels">
+                  <span>1 = Pas du tout d'accord</span>
+                  <span>3 = Neutre</span>
+                  <span>5 = Tout à fait d'accord</span>
+                </div>
+              </div>
+              <div class="notes-area">
+              <textarea placeholder="Notes et exemples spécifiques... "></textarea>
+              </div>
+              </div>
+            </div>
+
+            <div class="question">
+              <div class="question-text">Comprennent-ils leur rôle et comment il s’intègre dans l’organisation ?</div>
+              <div class="rating-container">
+                <div class="rating-scale">
+                  <div
+                    class="rating-btn"
+                    data-value="1"
+                    onclick="setRating(this)"
+                  >
+                    1
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="2"
+                    onclick="setRating(this)"
+                  >
+                    2
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="3"
+                    onclick="setRating(this)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="4"
+                    onclick="setRating(this)"
+                  >
+                    4
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="5"
+                    onclick="setRating(this)"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="rating-labels">
+                <span>1 = Pas du tout d'accord</span>
+                <span>3 = Neutre</span>
+                <span>5 = Tout à fait d'accord</span>
+                </div>
+              </div>
+              <div class="notes-area">
+                <textarea
+                  placeholder="Notes et exemples spécifiques... "
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="question">
+              <div class="question-text">Est-ce qu'ils comprennent les systèmes et les processus de l'entreprise ?</div>
+              <div class="rating-container">
+                <div class="rating-scale">
+                  <div
+                    class="rating-btn"
+                    data-value="1"
+                    onclick="setRating(this)"
+                  >
+                    1
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="2"
+                    onclick="setRating(this)"
+                  >
+                    2
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="3"
+                    onclick="setRating(this)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="4"
+                    onclick="setRating(this)"
+                  >
+                    4
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="5"
+                    onclick="setRating(this)"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="rating-labels">
+                <span>1 = Pas du tout d'accord</span>
+                <span>3 = Neutre</span>
+                <span>5 = Tout à fait d'accord</span>
+                </div>
+              </div>
+              <div class="notes-area">
+                <textarea
+                  placeholder="Notes et exemples spécifiques... "
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="question">
+              <div class="question-text">Est-ce qu’ils comprennent la situation dans son ensemble et la vision de l’entreprise ?</div>
+              <div class="rating-container">
+                <div class="rating-scale">
+                  <div
+                    class="rating-btn"
+                    data-value="1"
+                    onclick="setRating(this)"
+                  >
+                    1
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="2"
+                    onclick="setRating(this)"
+                  >
+                    2
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="3"
+                    onclick="setRating(this)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="4"
+                    onclick="setRating(this)"
+                  >
+                    4
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="5"
+                    onclick="setRating(this)"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="rating-labels">
+                <span>1 = Pas du tout d'accord</span>
+                <span>3 = Neutre</span>
+                <span>5 = Tout à fait d'accord</span>
+                </div>
+              </div>
+              <div class="notes-area">
+                <textarea
+                  placeholder="Notes et exemples spécifiques... "
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WANT IT Section -->
+        <div class="assessment-section">
+          <div class="section-header">
+            <div class="section-icon wants-it">W</div>
+            <div class="section-title">
+              <h3>WANT IT (VEUT)</h3>
+              <p>Désir & Passion</p>
+            </div>
+          </div>
+
+          <div class="question-group">
+            <div class="question">
+              <div class="question-text">Est-elle passionnée et enthousiasmée par son rôle et ses responsabilités ?</div>
+              <div class="rating-container">
+                <div class="rating-scale">
+                  <div
+                    class="rating-btn"
+                    data-value="1"
+                    onclick="setRating(this)"
+                  >
+                    1
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="2"
+                    onclick="setRating(this)"
+                  >
+                    2
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="3"
+                    onclick="setRating(this)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="4"
+                    onclick="setRating(this)"
+                  >
+                    4
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="5"
+                    onclick="setRating(this)"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="rating-labels">
+                <span>1 = Pas du tout d'accord</span>
+                <span>3 = Neutre</span>
+                <span>5 = Tout à fait d'accord</span>
+                </div>
+              </div>
+              <div class="notes-area">
+                <textarea
+                  placeholder="Notes et exemples spécifiques... "
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="question">
+              <div class="question-text">Prend-elle possession et initiative dans son travail ?</div>
+              <div class="rating-container">
+                <div class="rating-scale">
+                  <div
+                    class="rating-btn"
+                    data-value="1"
+                    onclick="setRating(this)"
+                  >
+                    1
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="2"
+                    onclick="setRating(this)"
+                  >
+                    2
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="3"
+                    onclick="setRating(this)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="4"
+                    onclick="setRating(this)"
+                  >
+                    4
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="5"
+                    onclick="setRating(this)"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="rating-labels">
+                     <span>1 = Pas du tout d'accord</span>
+                     <span>3 = Neutre</span>
+                     <span>5 = Tout à fait d'accord</span>
+                </div>
+              </div>
+              <div class="notes-area">
+                <textarea
+                  placeholder="Notes et exemples spécifiques... "
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="question">
+              <div class="question-text">Est-elle motivée à grandir et exceller dans ce poste ?</div>
+              <div class="rating-container">
+                <div class="rating-scale">
+                  <div
+                    class="rating-btn"
+                    data-value="1"
+                    onclick="setRating(this)"
+                  >
+                    1
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="2"
+                    onclick="setRating(this)"
+                  >
+                    2
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="3"
+                    onclick="setRating(this)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="4"
+                    onclick="setRating(this)"
+                  >
+                    4
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="5"
+                    onclick="setRating(this)"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="rating-labels">
+                     <span>1 = Pas du tout d'accord</span>
+                     <span>3 = Neutre</span>
+                     <span>5 = Tout à fait d'accord</span> 
+                </div>
+              </div>
+              <div class="notes-area">
+                <textarea
+                  placeholder="Notes et exemples spécifiques... "
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="question">
+              <div class="question-text">Aime-t-elle vraiment son travail et les défis qu'il apporte ?</div>
+              <div class="rating-container">
+                <div class="rating-scale">
+                  <div
+                    class="rating-btn"
+                    data-value="1"
+                    onclick="setRating(this)"
+                  >
+                    1
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="2"
+                    onclick="setRating(this)"
+                  >
+                    2
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="3"
+                    onclick="setRating(this)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="4"
+                    onclick="setRating(this)"
+                  >
+                    4
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="5"
+                    onclick="setRating(this)"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="rating-labels">
+                      <span>1 = Pas du tout d'accord</span>
+                      <span>3 = Neutre</span>
+                      <span>5 = Tout à fait d'accord</span>
+                </div>
+              </div>
+              <div class="notes-area">
+                <textarea
+                  placeholder="Notes et exemples spécifiques... "
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CAPACITY Section -->
+        <div class="assessment-section">
+          <div class="section-header">
+            <div class="section-icon capacity">C</div>
+            <div class="section-title">
+              <h3>CAPACITY (CAPACITÉ)</h3>
+              <p>Aptitude & Compétence</p>
+            </div>
+          </div>
+
+          <div class="question-group">
+            <div class="question">
+              <div class="question-text">A-t-elle la capacité intellectuelle pour gérer les complexités de son rôle ?</div>
+              <div class="rating-container">
+                <div class="rating-scale">
+                  <div
+                    class="rating-btn"
+                    data-value="1"
+                    onclick="setRating(this)"
+                  >
+                    1
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="2"
+                    onclick="setRating(this)"
+                  >
+                    2
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="3"
+                    onclick="setRating(this)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="4"
+                    onclick="setRating(this)"
+                  >
+                    4
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="5"
+                    onclick="setRating(this)"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="rating-labels">
+                  <span>1 = Pas du tout d'accord</span>
+                  <span>3 = Neutre</span>
+                  <span>5 = Tout à fait d'accord</span>
+                </div>
+              </div>
+              <div class="notes-area">
+                <textarea
+                  placeholder="Notes et exemples spécifiques... "
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="question">
+              <div class="question-text">A-t-elle les compétences et l'expérience nécessaires pour son rôle ?</div>
+              <div class="rating-container">
+                <div class="rating-scale">
+                  <div
+                    class="rating-btn"
+                    data-value="1"
+                    onclick="setRating(this)"
+                  >
+                    1
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="2"
+                    onclick="setRating(this)"
+                  >
+                    2
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="3"
+                    onclick="setRating(this)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="4"
+                    onclick="setRating(this)"
+                  >
+                    4
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="5"
+                    onclick="setRating(this)"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="rating-labels">
+                <span>1 = Pas du tout d'accord</span>
+                <span>3 = Neutre</span>
+                <span>5 = Tout à fait d'accord</span>
+                </div>
+              </div>
+              <div class="notes-area">
+                <textarea
+                  placeholder="Notes et exemples spécifiques... "
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="question">
+              <div class="question-text">A-t-elle la maturité émotionnelle pour gérer ses responsabilités ?</div>
+              <div class="rating-container">
+                <div class="rating-scale">
+                  <div
+                    class="rating-btn"
+                    data-value="1"
+                    onclick="setRating(this)"
+                  >
+                    1
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="2"
+                    onclick="setRating(this)"
+                  >
+                    2
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="3"
+                    onclick="setRating(this)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="4"
+                    onclick="setRating(this)"
+                  >
+                    4
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="5"
+                    onclick="setRating(this)"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="rating-labels">
+                  <span>1 = Pas du tout d'accord</span>
+                  <span>3 = Neutre</span>
+                  <span>5 = Tout à fait d'accord</span>
+                </div>
+              </div>
+              <div class="notes-area">
+                <textarea
+                  placeholder="Notes et exemples spécifiques... "
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="question">
+              <div class="question-text">A-t-elle le temps et la bande passante pour remplir son rôle efficacement ?</div>
+              <div class="rating-container">
+                <div class="rating-scale">
+                  <div
+                    class="rating-btn"
+                    data-value="1"
+                    onclick="setRating(this)"
+                  >
+                    1
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="2"
+                    onclick="setRating(this)"
+                  >
+                    2
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="3"
+                    onclick="setRating(this)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="4"
+                    onclick="setRating(this)"
+                  >
+                    4
+                  </div>
+                  <div
+                    class="rating-btn"
+                    data-value="5"
+                    onclick="setRating(this)"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="rating-labels">
+                <span>1 = Pas du tout d'accord</span>
+                <span>3 = Neutre</span>
+                <span>5 = Tout à fait d'accord</span> 
+                </div>
+              </div>
+              <div class="notes-area">
+                <textarea
+                  placeholder="Notes et exemples spécifiques... "
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary-section">
+                <h3 style="text-align: center; margin-bottom: 25px; color: #2c3e50;">Résumé de l'Évaluation GWC</h3>
+                
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-score" id="get-it-score" style="color: #e74c3c;">0.0</div>
+                        <div class="summary-label">GET IT (COMPREND)</div>
+                        <div class="summary-status status-needs-work" id="get-it-status">Nécessite Évaluation</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-score" id="want-it-score" style="color: #f39c12;">0.0</div>
+                        <div class="summary-label">WANT IT (VEUT)</div>
+                        <div class="summary-status status-needs-work" id="want-it-status">Nécessite Évaluation</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-score" id="capacity-score" style="color: #27ae60;">0.0</div>
+                        <div class="summary-label">CAPACITY (CAPACITÉ)</div>
+                        <div class="summary-status status-needs-work" id="capacity-status">Nécessite Évaluation</div>
+                    </div>
+                </div>
+
+                <div class="overall-assessment development-needed" id="overall-result">
+                    <strong>Évaluation Globale :</strong> Complétez toutes les questions pour voir les résultats
+                </div>
+
+                <div class="action-items">
+                    <h4>Actions Recommandées :</h4>
+                    <div id="action-list">
+                        <div class="action-item">
+                            <input type="checkbox" class="action-checkbox">
+                            <div class="action-text">Complétez toutes les questions GWC pour recevoir des recommandations personnalisées</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="print-btn" onclick="window.print()">Imprimer l'Évaluation GWC</button>
+        </div>
+    </div>
+
+    <script>
+      let scores = {
+        getIt: [],
+        wantIt: [],
+        capacity: [],
+      };
+
+      function setRating(button) {
+        // Remove active class from siblings
+        const siblings = button.parentNode.querySelectorAll(".rating-btn");
+        siblings.forEach((btn) => btn.classList.remove("active"));
+
+        // Add active class to clicked button
+        button.classList.add("active");
+
+        // Calculate and update scores
+        updateScores();
+      }
+
+      function updateScores() {
+        // Get all rating sections
+        const sections = document.querySelectorAll(".assessment-section");
+
+        scores.getIt = [];
+        scores.wantIt = [];
+        scores.capacity = [];
+
+        sections.forEach((section, sectionIndex) => {
+          const questions = section.querySelectorAll(".question");
+          questions.forEach((question) => {
+            const activeRating = question.querySelector(".rating-btn.active");
+            if (activeRating) {
+              const value = parseInt(activeRating.getAttribute("data-value"));
+              if (sectionIndex === 0) scores.getIt.push(value);
+              else if (sectionIndex === 1) scores.wantIt.push(value);
+              else if (sectionIndex === 2) scores.capacity.push(value);
+            }
+          });
+        });
+
+        // Calculate averages
+        const getItAvg =
+          scores.getIt.length > 0
+            ? scores.getIt.reduce((a, b) => a + b, 0) / scores.getIt.length
+            : 0;
+        const wantItAvg =
+          scores.wantIt.length > 0
+            ? scores.wantIt.reduce((a, b) => a + b, 0) / scores.wantIt.length
+            : 0;
+        const capacityAvg =
+          scores.capacity.length > 0
+            ? scores.capacity.reduce((a, b) => a + b, 0) /
+              scores.capacity.length
+            : 0;
+
+        // Update display
+        document.getElementById("get-it-score").textContent =
+          getItAvg.toFixed(1);
+        document.getElementById("want-it-score").textContent =
+          wantItAvg.toFixed(1);
+        document.getElementById("capacity-score").textContent =
+          capacityAvg.toFixed(1);
+
+        // Update status indicators
+        updateStatusIndicator("get-it-status", getItAvg);
+        updateStatusIndicator("want-it-status", wantItAvg);
+        updateStatusIndicator("capacity-status", capacityAvg);
+
+        // Update overall assessment
+        updateOverallAssessment(getItAvg, wantItAvg, capacityAvg);
+
+        // Update action items
+        updateActionItems(getItAvg, wantItAvg, capacityAvg);
+      }
+
+      function updateStatusIndicator(elementId, score) {
+        const element = document.getElementById(elementId);
+        element.className = "summary-status ";
+
+        if (score >= 4.5) {
+          element.className += "status-excellent";
+          element.textContent = "Excellent";
+        } else if (score >= 3.5) {
+          element.className += "status-good";
+          element.textContent = "Bien";
+        } else if (score >= 2.5) {
+          element.className += "status-needs-work";
+          element.textContent = "Peut mieux faire";
+        } else if (score > 0) {
+          element.className += "status-poor";
+          element.textContent = "sous performance";
+        } else {
+          element.className += "status-needs-work";
+          element.textContent = "A besion d'améliorations";
+        }
+      }
+
+      function updateOverallAssessment(getIt, wantIt, capacity) {
+        const overall = document.getElementById("overall-result");
+        const allScores = [getIt, wantIt, capacity];
+        const hasAllData = allScores.every((score) => score > 0);
+
+        if (!hasAllData) {
+          overall.className = "overall-assessment development-needed";
+          overall.innerHTML =
+            "<strong>Overall Assessment:</strong> Complete all questions to see results";
+          return;
+        }
+
+        const allGood = allScores.every((score) => score >= 3.5);
+        const anyPoor = allScores.some((score) => score < 2.5);
+
+        if (allGood && allScores.every((score) => score >= 4.0)) {
+          overall.className = "overall-assessment right-seat";
+          overall.innerHTML =
+            "<strong>RIGHT PERSON, RIGHT SEAT!</strong> Cette personne excelle dans ces trois domaines et est parfaitement adaptée à son rôle.";
+        } else if (allGood) {
+          overall.className = "évaluation globale développement nécessaire";
+          overall.innerHTML =
+            "<strong>GOOD FIT WITH DEVELOPMENT:</strong> This person shows promise but may need some coaching in specific areas.";
+        } else if (anyPoor) {
+          overall.className = "évaluation globale mauvaise place";
+          overall.innerHTML =
+            "<strong>WRONG SEAT:</strong> Significant gaps exist. Consider role change, extensive development, or other alternatives.";
+        } else {
+          overall.className = "évaluation globale développement nécessaire";
+          overall.innerHTML =
+            "<strong>DEVELOPMENT NEEDED:</strong>les résultats suggèrent qu'un développement ciblé et une surveillance étroite sont nécessaires ";
+        }
+      }
+
+      function updateActionItems(getIt, wantIt, capacity) {
+        const actionList = document.getElementById("action-list");
+        let actions = [];
+
+        if (getIt === 0 && wantIt === 0 && capacity === 0) {
+          actions.push(
+            "Répondez à toutes les questions du GWC pour recevoir des recommandations personnalisées"
+          );
+        } else {
+          if (getIt < 3.5 && getIt > 0) {
+            actions.push(
+              "Proposer des formations complémentaires sur la culture d'entreprise, les valeurs et les attentes liées au poste."
+            );
+            actions.push(
+              "Organiser des points réguliers pour clarifier la compréhension du poste et les attentes."
+            );
+            actions.push(
+              "Envisager le mentorat ou le parrainage pour améliorer la compréhension"
+            );
+          }
+
+          if (wantIt < 3.5 && wantIt > 0) {
+            actions.push(
+              "Discuter des objectifs de carrière et des centres d'intérêt afin de comprendre les déficits de motivation"
+            );
+            actions.push(
+              "Envisager des modifications de poste pour mieux correspondre aux intérêts de la personne"
+            );
+            actions.push(
+              "Évaluer si un autre poste serait plus adapté à cette personne"
+            );
+          }
+
+          if (capacity < 3.5 && capacity > 0) {
+            actions.push(
+              "Identifier les lacunes en matière de compétences et élaborer un plan de développement"
+            );
+            actions.push(
+              "Consider additional training, education, or certification programs"
+            );
+            actions.push("Évaluer les défis liés à la charge de travail et à la gestion du temps");
+            actions.push(
+              "Évaluer si le périmètre du poste doit être ajusté pour correspondre aux capacités"
+            );
+          }
+
+          if (getIt >= 4.0 && wantIt >= 4.0 && capacity >= 4.0) {
+            actions.push(
+              "Continuer à mettre au défi et à développer ce joueur très performant"
+            );
+            actions.push(
+              "Envisager des responsabilités élargies ou des opportunités de leadership"
+            );
+            actions.push("Utiliser comme mentor ou formateur pour les autres membres de l'équipe");
+          }
+
+          if (actions.length === 0) {
+            actions.push(
+              "Surveiller les performances et effectuer une évaluation de suivi dans 90 jours"
+            );
+            actions.push(
+              "Poursuivre les conversations régulières de coaching et de développement"
+            );
+          }
+        }
+
+        actionList.innerHTML = actions
+          .map(
+            (action) => `
+                <div class="action-item">
+                    <input type="checkbox" class="action-checkbox">
+                    <div class="action-text">${action}</div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      // Set current date
+      document.querySelector('input[type="date"]').value = new Date()
+        .toISOString()
+        .split("T")[0];
+    </script>
+  </body>
+</html>

@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EOS Level 10 Meeting - Réunion L10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.8em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        
+        .l10-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .info-box h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+        }
+        
+        .info-box ul li {
+            margin: 8px 0;
+            line-height: 1.8;
+        }
+        
+        .meeting-header {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .timer-section {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 30px 0;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        
+        .timer-display {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        .timer-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+        
+        .timer-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .agenda-section {
+            margin: 30px 0;
+        }
+        
+        .agenda-item {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 15px 0;
+            transition: all 0.3s;
+        }
+        
+        .agenda-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .agenda-item.completed {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+        
+        .agenda-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+        
+        .agenda-number {
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+        
+        .agenda-title {
+            flex: 1;
+        }
+        
+        .agenda-title h3 {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .agenda-title p {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        .agenda-time {
+            background: #ff9800;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .agenda-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .agenda-check input[type="checkbox"] {
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+        
+        .agenda-check label {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .agenda-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .agenda-content textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+        }
+        
+        .agenda-content textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .scorecard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .scorecard-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .scorecard-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .scorecard-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .scorecard-table input {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .scorecard-table input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .status-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .status-on-track {
+            background: #4caf50;
+        }
+        
+        .status-off-track {
+            background: #f44336;
+        }
+        
+        .add-row-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        .add-row-btn:hover {
+            background: #45a049;
+        }
+        
+        .rocks-list {
+            display: grid;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .rock-item {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .rock-item input[type="checkbox"] {
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+        }
+        
+        .rock-item input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .rock-item input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .rock-item.completed {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+        
+        .headlines-grid {
+            display: grid;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .headline-item {
+            display: flex;
+            gap: 10px;
+            align-items: start;
+        }
+        
+        .headline-item input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .headline-item input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .headline-item button {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .todos-list {
+            display: grid;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .todo-item {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .todo-item input[type="checkbox"] {
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+        }
+        
+        .todo-item input[type="text"], .todo-item input[type="date"] {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .todo-item input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .todo-item.completed {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+        
+        .rating-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .rating-stars {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .star {
+            font-size: 3em;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0.3;
+        }
+        
+        .star:hover, .star.active {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+        
+        .rating-result {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .button-group, .timer-section {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .timer-display {
+                font-size: 2em;
+            }
+            .todo-item {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav
+      style="
+        background-color: #333;
+        padding: 10px 0;
+        border-radius: 5px;
+        margin-bottom: 20px;
+      "
+    >
+      <ul style="list-style-type: none; text-align: center">
+        <li style="display: inline; margin: 0 15px">
+          <a
+            href="index.html"
+            style="color: white; text-decoration: none; font-weight: bold"
+            >Accueil</a
+          >
+        </li>
+      </ul>
+    </nav>
+    <div class="container">
+        <h1> Réunion LEVEL 10</h1>
+        <p class="subtitle">Réunion Hebdomadaire EOS - 90 Minutes</p>
+        
+        <div class="l10-badge">
+            L10 - La Réunion la Plus Productive de Votre Semaine
+        </div>
+        
+        <div class="info-box">
+            <h3> Structure de la Réunion L10 (90 minutes)</h3>
+            <ul>
+                <li><strong>Segway (5 min) :</strong> Nouvelles personnelles et professionnelles</li>
+                <li><strong>Scorecard (5 min) :</strong> Révision des indicateurs clés</li>
+                <li><strong>Rock Review (5 min) :</strong> État d'avancement des priorités trimestrielles</li>
+                <li><strong>Customer/Employee Headlines (5 min) :</strong> Actualités importantes</li>
+                <li><strong>To-Do List (5 min) :</strong> Révision des actions de la semaine dernière</li>
+                <li><strong>IDS (60 min) :</strong> Identifier, Discuter, Résoudre les problèmes</li>
+                <li><strong>Conclude (5 min) :</strong> Récapitulatif, prochaines actions et notation</li>
+            </ul>
+        </div>
+        
+        <div class="meeting-header">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Équipe</label>
+                    <input type="text" id="teamName" placeholder="Nom de l'équipe">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="meetingDate">
+                </div>
+                <div class="form-group">
+                    <label>Heure de Début</label>
+                    <input type="time" id="startTime">
+                </div>
+                <div class="form-group">
+                    <label>Facilitateur</label>
+                    <input type="text" id="facilitator" placeholder="Nom">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Participants Présents</label>
+                    <input type="text" id="attendees" placeholder="Nom1, Nom2, Nom3...">
+                </div>
+            </div>
+        </div>
+                       
+        <!-- SEGWAY -->
+        <div class="agenda-section">
+            <div class="agenda-item">
+                <div class="agenda-header">
+                    <div class="agenda-number">1</div>
+                    <div class="agenda-title">
+                        <h3>Phase de Transition</h3>
+                        <p>Nouvelles personnelles et professionnelles - Tour de table rapide</p>
+                    </div>
+                    <div class="agenda-time">⏱️ 5 min</div>
+                    <div class="agenda-check">
+                        <input type="checkbox" id="check1" onchange="markComplete(1)">
+                        <label>Terminé</label>
+                    </div>
+                </div>
+                <div class="agenda-content">
+                    <textarea placeholder="Notez les points importants partagés par l'équipe..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SCORECARD -->
+        <div class="agenda-section">
+            <div class="agenda-item">
+                <div class="agenda-header">
+                    <div class="agenda-number">2</div>
+                    <div class="agenda-title">
+                        <h3> SCORECARD</h3>
+                        <p>Révision des indicateurs de performance hebdomadaires</p>
+                    </div>
+                    <div class="agenda-time">⏱️ 5 min</div>
+                    <div class="agenda-check">
+                        <input type="checkbox" id="check2" onchange="markComplete(2)">
+                        <label>Terminé</label>
+                    </div>
+                </div>
+                <div class="agenda-content">
+                    <table class="scorecard-table" id="scorecardTable">
+                        <thead>
+                            <tr>
+                                <th>Indicateur</th>
+                                <th>Responsable</th>
+                                <th>Objectif</th>
+                                <th>Résultat</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="text" placeholder="Ex: Nouveaux clients"></td>
+                                <td><input type="text" placeholder="Nom"></td>
+                                <td><input type="text" placeholder="10"></td>
+                                <td><input type="text" placeholder="12"></td>
+                                <td>
+                                    <select>
+                                        <option value="on">✅ On Track</option>
+                                        <option value="off">❌ Off Track</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="add-row-btn" onclick="addScorecardRow()">➕ Ajouter un Indicateur</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ROCK REVIEW -->
+        <div class="agenda-section">
+            <div class="agenda-item">
+                <div class="agenda-header">
+                    <div class="agenda-number">3</div>
+                    <div class="agenda-title">
+                        <h3> ROCK REVIEW</h3>
+                        <p>Révision des priorités trimestrielles (Rocks)</p>
+                    </div>
+                    <div class="agenda-time">⏱️ 5 min</div>
+                    <div class="agenda-check">
+                        <input type="checkbox" id="check3" onchange="markComplete(3)">
+                        <label>Terminé</label>
+                    </div>
+                </div>
+                <div class="agenda-content">
+                    <div class="rocks-list" id="rocksList">
+                        <div class="rock-item">
+                            <input type="checkbox" onchange="toggleRockComplete(this)">
+                            <input type="text" placeholder="Rock 1 - Ex: Lancer nouveau produit">
+                            <span>On Track / Off Track</span>
+                        </div>
+                    </div>
+                    <button class="add-row-btn" onclick="addRock()">➕ Ajouter un Rock</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- HEADLINES -->
+        <div class="agenda-section">
+            <div class="agenda-item">
+                <div class="agenda-header">
+                    <div class="agenda-number">4</div>
+                    <div class="agenda-title">
+                        <h3> CUSTOMER / EMPLOYEE HEADLINES</h3>
+                        <p>Actualités clients et employés importantes (bonnes ou mauvaises)</p>
+                    </div>
+                    <div class="agenda-time">⏱️ 5 min</div>
+                    <div class="agenda-check">
+                        <input type="checkbox" id="check4" onchange="markComplete(4)">
+                        <label>Terminé</label>
+                    </div>
+                </div>
+                <div class="agenda-content">
+                    <div class="headlines-grid" id="headlinesList">
+                        <div class="headline-item">
+                            <input type="text" placeholder="📰 Headline 1 - Ex: Client X a signé contrat de 100K">
+                            <button onclick="this.parentElement.remove()">🗑️</button>
+                        </div>
+                    </div>
+                    <button class="add-row-btn" onclick="addHeadline()">➕ Ajouter un Headline</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TO-DO LIST -->
+        <div class="agenda-section">
+            <div class="agenda-item">
+                <div class="agenda-header">
+                    <div class="agenda-number">5</div>
+                    <div class="agenda-title">
+                        <h3> TO-DO LIST REVIEW</h3>
+                        <p>Révision des actions de la semaine dernière</p>
+                    </div>
+                    <div class="agenda-time">⏱️ 5 min</div>
+                    <div class="agenda-check">
+                        <input type="checkbox" id="check5" onchange="markComplete(5)">
+                        <label>Terminé</label>
+                    </div>
+                </div>
+                <div class="agenda-content">
+                    <div class="todos-list" id="todosList">
+                        <div class="todo-item">
+                            <input type="checkbox" onchange="toggleTodoComplete(this)">
+                            <input type="text" placeholder="Action à réaliser">
+                            <input type="text" placeholder="Responsable">
+                            <input type="date">
+                        </div>
+                    </div>
+                    <button class="add-row-btn" onclick="addTodo()">➕ Ajouter un To-Do</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- IDS -->
+        <div class="agenda-section">
+            <div class="agenda-item">
+                <div class="agenda-header">
+                    <div class="agenda-number">6</div>
+                    <div class="agenda-title">
+                        <h3> IDS (ISSUES SOLVING)</h3>
+                        <p>Identifier, Discuter, Résoudre les problèmes - CŒUR DE LA RÉUNION</p>
+                    </div>
+                    <div class="agenda-time">⏱️ 60 min</div>
+                    <div class="agenda-check">
+                        <input type="checkbox" id="check6" onchange="markComplete(6)">
+                        <label>Terminé</label>
+                    </div>
+                </div>
+                <div class="agenda-content">
+                    <p style="margin-bottom: 15px;"><strong>Liste des Issues à traiter (par ordre de priorité) :</strong></p>
+                    <textarea style="min-height: 200px;" placeholder="Issue 1: [Priorité] Description
+Issue 2: [Priorité] Description
+Issue 3: [Priorité] Description
+
+Pour chaque issue:
+- IDENTIFIER: Quel est le problème ?
+- DISCUTER: Quelle est la cause racine ?
+- RÉSOUDRE: Quelle est la solution et les actions ?"></textarea>
+                    <p style="margin-top: 15px; color: #666; font-style: italic;">💡 Conseil: Utilisez l'outil Issues Solving Track séparé pour une gestion détaillée des issues</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CONCLUDE -->
+        <div class="agenda-section">
+            <div class="agenda-item">
+                <div class="agenda-header">
+                    <div class="agenda-number">7</div>
+                    <div class="agenda-title">
+                        <h3> CONCLUDE</h3>
+                        <p>Récapitulatif des décisions, To-Dos et notation de la réunion</p>
+                    </div>
+                    <div class="agenda-time">⏱️ 5 min</div>
+                    <div class="agenda-check">
+                        <input type="checkbox" id="check7" onchange="markComplete(7)">
+                        <label>Terminé</label>
+                    </div>
+                </div>
+                <div class="agenda-content">
+                    <h4 style="margin-bottom: 10px;">📝 Nouveaux To-Dos de Cette Réunion:</h4>
+                    <textarea placeholder="Action 1: [Responsable] [Date]
+Action 2: [Responsable] [Date]
+Action 3: [Responsable] [Date]"></textarea>
+                    
+                    <h4 style="margin: 20px 0 10px 0;">💡 Messages à Cascader à l'Équipe:</h4>
+                    <textarea placeholder="Quels messages doivent être communiqués au reste de l'organisation ?"></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RATING -->
+        <div class="rating-section">
+            <h2 style="margin-bottom: 20px;">⭐ NOTATION DE LA RÉUNION</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">Comment évaluez-vous cette réunion L10 ?</p>
+            <div class="rating-stars" id="ratingStars">
+                <span class="star" onclick="rateMeeting(1)">⭐</span>
+                <span class="star" onclick="rateMeeting(2)">⭐</span>
+                <span class="star" onclick="rateMeeting(3)">⭐</span>
+                <span class="star" onclick="rateMeeting(4)">⭐</span>
+                <span class="star" onclick="rateMeeting(5)">⭐</span>
+                <span class="star" onclick="rateMeeting(6)">⭐</span>
+                <span class="star" onclick="rateMeeting(7)">⭐</span>
+                <span class="star" onclick="rateMeeting(8)">⭐</span>
+                <span class="star" onclick="rateMeeting(9)">⭐</span>
+                <span class="star" onclick="rateMeeting(10)">⭐</span>
+            </div>
+            <div class="rating-result" id="ratingResult">Cliquez sur une étoile pour noter (1-10)</div>
+        </div>
+        
+        <div class="button-group">
+            <button class="btn btn-success" onclick="saveMeeting()">💾 Sauvegarder la Réunion</button

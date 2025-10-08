@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La Poste Senegal Bilan Organisationelle</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      h1 {
+        color: #667eea;
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 2.5em;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 1.1em;
+      }
+
+      .header-info {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+        border-left: 4px solid #667eea;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+      }
+
+      .header-info label {
+        display: block;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 5px;
+      }
+
+      .header-info input {
+        width: 100%;
+        padding: 8px;
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        font-size: 1em;
+      }
+
+      .header-info input:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+
+      .progress-overview {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin: 30px 0;
+      }
+
+      .progress-card {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .progress-card h3 {
+        font-size: 0.9em;
+        margin-bottom: 10px;
+        opacity: 0.9;
+      }
+
+      .progress-card .score {
+        font-size: 2em;
+        font-weight: bold;
+      }
+
+      .progress-card .max-score {
+        font-size: 0.9em;
+        opacity: 0.8;
+      }
+
+      .section {
+        margin: 30px 0;
+        padding: 25px;
+        background: #fafbfc;
+        border-radius: 8px;
+        border-left: 5px solid #667eea;
+      }
+
+      .section h2 {
+        color: #764ba2;
+        font-size: 1.8em;
+        margin-bottom: 10px;
+      }
+
+      .section-intro {
+        font-style: italic;
+        color: #555;
+        margin: 10px 0 20px 0;
+        font-size: 1.05em;
+      }
+
+      .question {
+        background: white;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 8px;
+        border: 2px solid #e1e4e8;
+        transition: all 0.3s;
+      }
+
+      .question:hover {
+        border-color: #667eea;
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+      }
+
+      .question-text {
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 15px;
+        font-size: 1.05em;
+      }
+
+      .rating-group {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .rating-option {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .rating-option input[type="radio"] {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+      }
+
+      .rating-option label {
+        cursor: pointer;
+        font-size: 1em;
+      }
+
+      .section-score {
+        background: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        border: 3px solid #667eea;
+        text-align: center;
+        font-size: 1.3em;
+        font-weight: bold;
+        color: #667eea;
+      }
+
+      .action-plan {
+        background: #fff3cd;
+        padding: 30px;
+        border-radius: 8px;
+        border-left: 5px solid #ffc107;
+        margin: 40px 0;
+      }
+
+      .action-plan h2 {
+        color: #856404;
+        margin-bottom: 20px;
+      }
+
+      .weak-components {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+
+      .weak-component-item {
+        display: grid;
+        grid-template-columns: 30px 1fr auto;
+        gap: 10px;
+        align-items: center;
+        margin: 10px 0;
+        padding: 10px;
+        background: #f8f9fa;
+        border-radius: 5px;
+      }
+
+      .weak-component-item span {
+        font-weight: bold;
+        color: #856404;
+      }
+
+      .action-textarea {
+        width: 100%;
+        min-height: 100px;
+        padding: 15px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 1em;
+        margin: 10px 0;
+        resize: vertical;
+      }
+
+      .action-textarea:focus {
+        outline: none;
+        border-color: #ffc107;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin: 30px 0;
+      }
+
+      .btn {
+        padding: 15px 30px;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s;
+      }
+
+      .btn-primary {
+        background: #667eea;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #5568d3;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+      }
+
+      .btn-secondary {
+        background: #6c757d;
+        color: white;
+      }
+
+      .btn-secondary:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+      }
+
+      @media print {
+        body {
+          background: white;
+          padding: 0;
+        }
+        .container {
+          box-shadow: none;
+        }
+        .button-group {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 20px;
+        }
+        h1 {
+          font-size: 1.8em;
+        }
+        .progress-overview {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav style='background-color: #333; padding: 10px 0; border-radius: 5px; margin-bottom: 20px;'>
+        <ul style='list-style-type: none; text-align: center;'>
+            <li style='display: inline; margin: 0 15px;'><a href='index.html' style='color: white; text-decoration: none; font-weight: bold;'>Accueil</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+      <h1>La Poste Senegal: Bilan Organisationelle</h1>
+      <p class="subtitle">Évaluation des Six Composantes</p>
+
+      <div class="header-info">
+        <div>
+          <label>Département</label>
+          <input
+            type="text"
+            id="department"
+            placeholder="Entrez le département"
+          />
+        </div>
+        <div>
+          <label>Date</label>
+          <input type="date" id="date" />
+        </div>
+        <div>
+          <label>Complété par</label>
+          <input type="text" id="completedBy" placeholder="Votre nom" />
+        </div>
+      </div>
+
+      <div class="progress-overview">
+        <div class="progress-card">
+          <h3>VISION</h3>
+          <div class="score" id="visionScore">0</div>
+          <div class="max-score">/ 40</div>
+        </div>
+        <div class="progress-card">
+          <h3>PERSONNES</h3>
+          <div class="score" id="personnesScore">0</div>
+          <div class="max-score">/ 40</div>
+        </div>
+        <div class="progress-card">
+          <h3>DONNÉES</h3>
+          <div class="score" id="donneesScore">0</div>
+          <div class="max-score">/ 40</div>
+        </div>
+        <div class="progress-card">
+          <h3>PROBLÈMES</h3>
+          <div class="score" id="problemesScore">0</div>
+          <div class="max-score">/ 40</div>
+        </div>
+        <div class="progress-card">
+          <h3>PROCESSUS</h3>
+          <div class="score" id="processusScore">0</div>
+          <div class="max-score">/ 40</div>
+        </div>
+        <div class="progress-card">
+          <h3>TRACTION</h3>
+          <div class="score" id="tractionScore">0</div>
+          <div class="max-score">/ 40</div>
+        </div>
+        <div
+          class="progress-card"
+          style="background: linear-gradient(135deg, #28a745, #20c997)"
+        >
+          <h3>TOTAL</h3>
+          <div class="score" id="totalScore">0</div>
+          <div class="max-score">/ 240</div>
+        </div>
+      </div>
+
+      <!-- VISION SECTION -->
+      <div class="section" id="vision-section">
+        <h2>COMPOSANTE VISION</h2>
+        <p class="section-intro">
+          Tout le monde est-il sur la même longueur d'onde avec la vision de
+          l'entreprise ?
+        </p>
+
+        <div class="question">
+          <div class="question-text">
+            1. Avez-vous des valeurs fondamentales claires et documentées pour
+            l’Organisation ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision1"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision1"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision1"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision1"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision1"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision1"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            2. Votre focus stratégique est-il clair pour les 3 à 5 prochaines
+            années ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision2"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision2"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision2"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision2"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision2"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision2"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            3. Avez-vous une image marketing claire de votre client cible ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision3"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision3"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision3"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision3"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision3"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision3"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            4. Votre plan d'un an (objectifs et priorités) est-il clair pour
+            toute l'équipe ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision4"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision4"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision4"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision4"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision4"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="vision4"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-score">
+          Score VISION: <span id="visionSectionScore">0</span> / 40
+        </div>
+      </div>
+
+      <!-- PERSONNES SECTION -->
+      <div class="section" id="personnes-section">
+        <h2>COMPOSANTE PERSONNES</h2>
+        <p class="section-intro">
+          Avez-vous les bonnes personnes aux bons postes ?
+        </p>
+
+        <div class="question">
+          <div class="question-text">
+            5. Avez-vous un organigramme avec des rôles et responsabilités
+            clairs ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes1"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes1"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes1"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes1"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes1"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes1"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            6. Tous les membres partagent-ils vos valeurs fondamentales ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes2"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes2"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes2"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes2"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes2"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes2"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            7. Chaque personne veut-elle son poste, a-t-elle la capacité et le
+            temps pour l'accomplir ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes3"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes3"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes3"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes3"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes3"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes3"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            8. Avez-vous un processus d'évaluation trimestriel des performances
+            ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes4"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes4"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes4"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes4"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes4"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="personnes4"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-score">
+          Score PERSONNES: <span id="personnesSectionScore">0</span> / 40
+        </div>
+      </div>
+
+      <!-- DONNÉES SECTION -->
+      <div class="section" id="donnees-section">
+        <h2>COMPOSANTE DONNÉES</h2>
+        <p class="section-intro">
+          Avez-vous le pouls de votre organisation grâce aux chiffres ?
+        </p>
+
+        <div class="question">
+          <div class="question-text">
+            9. Avez-vous un tableau de bord avec 5-15 indicateurs clés
+            hebdomadaires ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees1"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees1"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees1"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees1"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees1"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees1"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            10. Chaque membre de l'équipe a-t-il un chiffre mesurable
+            hebdomadaire ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees2"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees2"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees2"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees2"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees2"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees2"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            11. Vos données sont-elles révisées et discutées chaque semaine ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees3"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees3"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees3"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees3"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees3"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees3"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            12. Prenez-vous des décisions basées sur des données objectives
+            plutôt que des émotions ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees4"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees4"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees4"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees4"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees4"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="donnees4"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-score">
+          Score DONNÉES: <span id="donneesSectionScore">0</span> / 40
+        </div>
+      </div>
+
+      <!-- PROBLÈMES SECTION -->
+      <div class="section" id="problemes-section">
+        <h2>COMPOSANTE PROBLÈMES</h2>
+        <p class="section-intro">
+          Les problèmes sont-ils identifiés et résolus dans toute l'organisation
+          ?
+        </p>
+
+        <div class="question">
+          <div class="question-text">
+            13. Avez-vous une liste de problèmes documentée et partagée ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes1"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes1"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes1"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes1"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes1"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes1"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            14. Les problèmes sont-ils discutés ouvertement et honnêtement ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes2"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes2"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes2"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes2"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes2"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes2"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            15. Les problèmes sont-ils résolus de manière permanente (traiter la
+            cause racine) ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes3"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes3"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes3"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes3"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes3"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes3"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            16. Utilisez-vous un processus de résolution de problèmes structuré
+            (IDS: Identifier, Discuter, Résoudre) ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes4"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes4"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes4"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes4"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes4"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="problemes4"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-score">
+          Score PROBLÈMES: <span id="problemesSectionScore">0</span> / 40
+        </div>
+      </div>
+
+      <!-- PROCESSUS SECTION -->
+      <div class="section" id="processus-section">
+        <h2>COMPOSANTE PROCESSUS</h2>
+        <p class="section-intro">
+          Avez-vous des processus systématisés et documentés ?
+        </p>
+
+        <div class="question">
+          <div class="question-text">
+            17. Avez-vous identifié vos processus fondamentaux (core processes)
+            ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus1"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus1"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus1"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus1"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus1"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus1"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            18. Vos processus sont-ils documentés et accessibles à tous ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus2"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus2"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus2"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus2"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus2"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus2"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            19. Tout le monde suit-il les processus de manière cohérente ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus3"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus3"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus3"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus3"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus3"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus3"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            20. Vos processus sont-ils régulièrement améliorés et mis à jour ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus4"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus4"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus4"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus4"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus4"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="processus4"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-score">
+          Score PROCESSUS: <span id="processusSectionScore">0</span> / 40
+        </div>
+      </div>
+
+      <!-- TRACTION SECTION -->
+      <div class="section" id="traction-section">
+        <h2>COMPOSANTE TRACTION</h2>
+        <p class="section-intro">
+          Tout le monde a-t-il de la concentration, de la discipline et de la
+          responsabilisation ?
+        </p>
+
+        <div class="question">
+          <div class="question-text">
+            21. Avez-vous des priorités trimestrielles (Rocks) claires pour
+            l'entreprise et chaque personne ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction1"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction1"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction1"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction1"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction1"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction1"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            22. Tenez-vous des réunions hebdomadaires efficaces (Level 10) avec
+            votre équipe ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction2"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction2"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction2"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction2"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction2"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction2"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            23. Les membres de l'équipe sont-ils responsabilisés pour leurs
+            engagements ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction3"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction3"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction3"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction3"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction3"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction3"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="question">
+          <div class="question-text">
+            24. Complétez-vous au moins 80% de vos Rocks chaque trimestre ?
+          </div>
+          <div class="rating-group">
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction4"
+                value="0"
+                onchange="calculateScores()"
+              /><label>0</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction4"
+                value="2"
+                onchange="calculateScores()"
+              /><label>2</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction4"
+                value="4"
+                onchange="calculateScores()"
+              /><label>4</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction4"
+                value="6"
+                onchange="calculateScores()"
+              /><label>6</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction4"
+                value="8"
+                onchange="calculateScores()"
+              /><label>8</label>
+            </div>
+            <div class="rating-option">
+              <input
+                type="radio"
+                name="traction4"
+                value="10"
+                onchange="calculateScores()"
+              /><label>10</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-score">
+          Score TRACTION: <span id="tractionSectionScore">0</span> / 40
+        </div>
+      </div>
+
+      <!-- ACTION PLAN -->
+      <div class="action-plan">
+        <h2>PLANIFICATION D'ACTIONS</h2>
+
+        <div class="weak-components" id="weakComponents">
+          <h3 style="margin-bottom: 15px">3 Composantes les Plus Faibles :</h3>
+          <div id="weakList">
+            <p style="color: #666; font-style: italic">
+              Les composantes les plus faibles s'afficheront automatiquement
+              après avoir complété l'évaluation.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top: 25px">
+          <h3 style="color: #856404; margin-bottom: 10px">
+            Actions Immédiates (Prochains 30 Jours) :
+          </h3>
+          <textarea
+            class="action-textarea"
+            placeholder="Décrivez les actions concrètes à entreprendre dans les 30 prochains jours..."
+          ></textarea>
+        </div>
+
+        <div style="margin-top: 25px">
+          <h3 style="color: #856404; margin-bottom: 10px">
+            Priorités 90 Jours (Indicateurs de Performance) :
+          </h3>
+          <textarea
+            class="action-textarea"
+            placeholder="Définissez vos priorités et indicateurs pour les 90 prochains jours (Rocks)..."
+          ></textarea>
+        </div>
+
+        <div style="margin-top: 25px">
+          <h3 style="color: #856404; margin-bottom: 10px">
+            Prochaines Étapes :
+          </h3>
+          <textarea
+            class="action-textarea"
+            placeholder="Quelles sont les prochaines étapes à suivre ?"
+          ></textarea>
+        </div>
+
+        <div style="margin-top: 25px">
+          <h3 style="color: #856404; margin-bottom: 10px">
+            Notes et Commentaires Additionnels :
+          </h3>
+          <textarea
+            class="action-textarea"
+            placeholder="Ajoutez vos observations, commentaires ou contexte supplémentaire..."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button class="btn btn-primary" onclick="window.print()">
+          📄 Imprimer / Sauvegarder PDF
+        </button>
+        <button class="btn btn-secondary" onclick="resetForm()">
+          🔄 Réinitialiser
+        </button>
+      </div>
+    </div>
+
+    <script>
+      function calculateScores() {
+        const components = [
+          { name: "vision", questions: 4 },
+          { name: "personnes", questions: 4 },
+          { name: "donnees", questions: 4 },
+          { name: "problemes", questions: 4 },
+          { name: "processus", questions: 4 },
+          { name: "traction", questions: 4 },
+        ];
+
+        let totalScore = 0;
+        let scores = {};
+
+        components.forEach((component) => {
+          let componentScore = 0;
+          for (let i = 1; i <= component.questions; i++) {
+            const radios = document.getElementsByName(`${component.name}${i}`);
+            for (let radio of radios) {
+              if (radio.checked) {
+                componentScore += parseInt(radio.value);
+                break;
+              }
+            }
+          }
+          scores[component.name] = componentScore;
+          totalScore += componentScore;
+
+          // Update component score displays
+          document.getElementById(`${component.name}Score`).textContent =
+            componentScore;
+          document.getElementById(`${component.name}SectionScore`).textContent =
+            componentScore;
+        });
+
+        // Update total score
+        document.getElementById("totalScore").textContent = totalScore;
+
+        // Update weak components
+        updateWeakComponents(scores);
+      }
+
+      function updateWeakComponents(scores) {
+        const componentNames = {
+          vision: "VISION",
+          personnes: "PERSONNES",
+          donnees: "DONNÉES",
+          problemes: "PROBLÈMES",
+          processus: "PROCESSUS",
+          traction: "TRACTION",
+        };
+
+        // Convert to array and sort by score
+        const sortedComponents = Object.entries(scores)
+          .map(([key, value]) => ({
+            name: componentNames[key],
+            key: key,
+            score: value,
+          }))
+          .sort((a, b) => a.score - b.score)
+          .slice(0, 3);
+
+        // Update display
+        const weakList = document.getElementById("weakList");
+        if (sortedComponents.length > 0 && sortedComponents[0].score > 0) {
+          weakList.innerHTML = sortedComponents
+            .map(
+              (comp, index) => `
+                    <div class="weak-component-item">
+                        <span>${index + 1}.</span>
+                        <strong>${comp.name}</strong>
+                        <span style="background: #856404; color: white; padding: 5px 15px; border-radius: 5px;">
+                            Score: ${comp.score} / 40
+                        </span>
+                    </div>
+                `
+            )
+            .join("");
+        } else {
+          weakList.innerHTML =
+            "<p style=\"color: #666; font-style: italic;\">Les composantes les plus faibles s'afficheront automatiquement après avoir complété l'évaluation.</p>";
+        }
+      }
+
+      function resetForm() {
+        if (
+          confirm(
+            "Êtes-vous sûr de vouloir réinitialiser le formulaire ? Toutes les données seront perdues."
+          )
+        ) {
+          document
+            .querySelectorAll('input[type="radio"]')
+            .forEach((radio) => (radio.checked = false));
+          document
+            .querySelectorAll('input[type="text"], input[type="date"]')
+            .forEach((input) => (input.value = ""));
+          document
+            .querySelectorAll("textarea")
+            .forEach((textarea) => (textarea.value = ""));
+          calculateScores();
+        }
+      }
+
+      // Set today's date by default
+      document.getElementById("date").valueAsDate = new Date();
+
+      // Initialize scores
+      calculateScores();
+    </script>
+  </body>
+</html>
